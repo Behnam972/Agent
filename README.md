@@ -1,0 +1,14 @@
+# PDLC agents
+
+Open this repository in VS Code, choose the **Copilot** harness, then select **Orchestrator**. Ask for the outcome and specify any permitted remote actions, such as creating an issue, publishing a feature branch, or running staging. The Orchestrator delegates only the stages needed.
+
+- Product Manager: acceptance criteria and GitHub issues.
+- UX Designer: design artifacts in the repo, not Figma edits.
+- Codebase Researcher: read-only discovery when needed.
+- Implementer: scoped edits, tests, and explicitly authorized Git sync or feature-branch publication.
+- Reviewer: read-only verification before publication.
+- Deployment Engineer: workflow edits, run inspection, and explicitly authorized staging dispatch. Production deployment is out of scope.
+
+Git operations require an authenticated checkout; issue, PR, and Actions operations also require authenticated GitHub CLI (`gh`) and appropriate repository permissions. The staging workflow must already exist and support manual dispatch. Tool allowlists do not grant credentials. Shell-enabled agents can run other commands if permitted by the runtime, so enforce branch and environment protections on GitHub and keep Copilot tool approvals enabled. No hooks or MCP servers are required.
+
+Try a read-only smoke test first: `Use Codebase Researcher to map the available agent profiles and cite their paths.` Confirm a real subagent invocation in the tool activity. The separate Claude Code agent is not part of this Copilot chain.
