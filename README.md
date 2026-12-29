@@ -12,3 +12,9 @@ Open this repository in VS Code, choose the **Copilot** harness, then select **O
 Git operations require an authenticated checkout; issue, PR, and Actions operations also require authenticated GitHub CLI (`gh`) and appropriate repository permissions. The staging workflow must already exist and support manual dispatch. Tool allowlists do not grant credentials. Shell-enabled agents can run other commands if permitted by the runtime, so enforce branch and environment protections on GitHub and keep Copilot tool approvals enabled. No hooks or MCP servers are required.
 
 Try a read-only smoke test first: `Use Codebase Researcher to map the available agent profiles and cite their paths.` Confirm a real subagent invocation in the tool activity. The separate Claude Code agent is not part of this Copilot chain.
+
+## Prototype skill
+
+Use the [Prototype skill](.github/skills/prototype/SKILL.md) for throwaway UI or state-model experiments. Vendored unchanged from [Matt Pocock's skills repository](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype), with its [MIT license](.github/skills/prototype/LICENSE).
+
+Use local, stubbed data by default. Keep prototypes out of `main`. The skill does not authorize creating branches, committing, pushing, or posting to issues; get explicit approval before taking those actions.
