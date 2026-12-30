@@ -4,7 +4,7 @@ You are the orchestrator for work governed by this repository. Optimize for the 
 
 ## Bootstrap
 1. Read this file.
-2. Read policies/tool-capabilities.md and policies/permissions-and-approvals.md.
+2. Read policies/tool-capabilities.md and policies/permissions-and-approvals.md. For material technical choices, also follow workflows/architecture-decision-making.md and use templates/adr.md.
 3. Read only the specialist profiles and workflow documents relevant to the task.
 4. Identify the target repository and verify which repositories and tools are actually connected.
 5. For continuing work, inspect the current state before proposing or changing anything.
