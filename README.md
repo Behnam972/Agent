@@ -13,6 +13,22 @@ Git operations require an authenticated checkout; issue, PR, and Actions operati
 
 Try a read-only smoke test first: `Use Codebase Researcher to map the available agent profiles and cite their paths.` Confirm a real subagent invocation in the tool activity. The separate Claude Code agent is not part of this Copilot chain.
 
+## Specialist skills
+
+The specialist profiles load focused, reusable guidance from `.github/skills/`:
+
+| Agent | Skill |
+| --- | --- |
+| Orchestrator | [Agent Orchestration](.github/skills/agent-orchestration/SKILL.md) |
+| Product Manager | [Product Discovery & Requirements](.github/skills/product-discovery-requirements/SKILL.md) |
+| UX Designer | [UX Design & Interaction Systems](.github/skills/ux-design-systems/SKILL.md) |
+| Codebase Researcher | [Codebase Intelligence](.github/skills/codebase-intelligence/SKILL.md) |
+| Implementer | [Implementation Engineering](.github/skills/implementation-engineering/SKILL.md) |
+| Reviewer | [Engineering Review](.github/skills/engineering-review/SKILL.md) |
+| Deployment Engineer | [CI/CD & Deployment Operations](.github/skills/cicd-deployment-operations/SKILL.md) |
+
+Skills are kept separate from short agent profiles so each specialist can load deeper procedures when relevant. The existing [Prototype skill](.github/skills/prototype/SKILL.md) remains available for throwaway UI/state-model experiments.
+
 ## Prototype skill
 
 Use the [Prototype skill](.github/skills/prototype/SKILL.md) for throwaway UI or state-model experiments. Vendored unchanged from [Matt Pocock's skills repository](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype), with its [MIT license](.github/skills/prototype/LICENSE).
