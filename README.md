@@ -14,7 +14,9 @@ This repository contains instructions and operating contracts, not an autonomous
 ## Structure
 - CHATGPT.md — entry-point instructions.
 - agents/ — specialist role contracts.
-- workflows/ — repeatable processes.
+- workflows/ — repeatable processes, including evidence-based architecture decision-making.
+- templates/adr.md — architecture decision record template.
+- templates/architecture-option-assessment.md — structured option comparison.
 - policies/ — permissions, approvals, capability and safety rules.
 - skills/ — reusable methods.
 - templates/ — task brief and handoff formats.
@@ -33,4 +35,4 @@ Not a plugin, MCP server, coding runtime, CI runner, or background agent. It doe
 ## Migration
 The chatgpt-orchestration-v1 branch replaces the previous Copilot-first harness with neutral role contracts. The prototype skill is retained under skills/prototype/. Former .github/agents/ and .claude/agents/ definitions are removed from this branch.
 
-See [Operating model](workflows/operating-model.md) and [tool capability policy](policies/tool-capabilities.md).
+See [Operating model](workflows/operating-model.md), [architecture decision standard](workflows/architecture-decision-making.md), and [tool capability policy](policies/tool-capabilities.md).
