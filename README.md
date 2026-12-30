@@ -1,20 +1,36 @@
-# PDLC agents
+# General-purpose ChatGPT Agent Orchestration
 
-Open this repository in VS Code, choose the **Copilot** harness, then select **Orchestrator**. Ask for the outcome and specify any permitted remote actions, such as creating an issue, publishing a feature branch, or running staging. The Orchestrator delegates only the stages needed.
+A model-independent operating framework for coordinating product, research, design, engineering, QA, security, and release work through ChatGPT and connected tools.
 
-- Product Manager: acceptance criteria and GitHub issues.
-- UX Designer: design artifacts in the repo, not Figma edits.
-- Codebase Researcher: read-only discovery when needed.
-- Implementer: scoped edits, tests, and explicitly authorized Git sync or feature-branch publication.
-- Reviewer: read-only verification before publication.
-- Deployment Engineer: workflow edits, run inspection, and explicitly authorized staging dispatch. Production deployment is out of scope.
+This repository contains instructions and operating contracts, not an autonomous runtime. ChatGPT supplies reasoning and conversation; connected apps, MCP servers, Work/agent capabilities, and external execution environments supply tools.
 
-Git operations require an authenticated checkout; issue, PR, and Actions operations also require authenticated GitHub CLI (`gh`) and appropriate repository permissions. The staging workflow must already exist and support manual dispatch. Tool allowlists do not grant credentials. Shell-enabled agents can run other commands if permitted by the runtime, so enforce branch and environment protections on GitHub and keep Copilot tool approvals enabled. No hooks or MCP servers are required.
+## Start here
+1. Connect the repositories and tools needed for the task to ChatGPT.
+2. Open a ChatGPT Project or start a session with the relevant repository available.
+3. Add [CHATGPT.md](CHATGPT.md) to Project instructions (or provide it as the session operating brief).
+4. Ask the orchestrator to read relevant files under agents/, workflows/, and policies/.
+5. State the outcome, target repository, constraints, and any remote actions explicitly authorized.
 
-Try a read-only smoke test first: `Use Codebase Researcher to map the available agent profiles and cite their paths.` Confirm a real subagent invocation in the tool activity. The separate Claude Code agent is not part of this Copilot chain.
+## Structure
+- CHATGPT.md — entry-point instructions.
+- agents/ — specialist role contracts.
+- workflows/ — repeatable processes.
+- policies/ — permissions, approvals, capability and safety rules.
+- skills/ — reusable methods.
+- templates/ — task brief and handoff formats.
 
-## Prototype skill
+## Principles
+- Outcome-first orchestration; use only the roles and stages needed.
+- Specialists are roles, not guaranteed separate model instances. ChatGPT may use a real subagent facility if available, perform a labelled role pass itself, or hand work to a connected tool. It must state what actually happened.
+- Instructions do not create access to terminals, browsers, filesystems, credentials, or remote services.
+- Separate planning, execution, review, and release.
+- Least privilege, explicit authorization, auditable evidence, and human control.
+- Repository-agnostic by default; project-specific constraints belong in the target project's own instructions.
 
-Use the [Prototype skill](.github/skills/prototype/SKILL.md) for throwaway UI or state-model experiments. Vendored unchanged from [Matt Pocock's skills repository](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype), with its [MIT license](.github/skills/prototype/LICENSE).
+## What this is not
+Not a plugin, MCP server, coding runtime, CI runner, or background agent. It does not independently spawn agents or grant ChatGPT local computer access. Those capabilities must be supplied by the ChatGPT product surface and connected tools.
 
-Use local, stubbed data by default. Keep prototypes out of `main`. The skill does not authorize creating branches, committing, pushing, or posting to issues; get explicit approval before taking those actions.
+## Migration
+The chatgpt-orchestration-v1 branch replaces the previous Copilot-first harness with neutral role contracts. The prototype skill is retained under skills/prototype/. Former .github/agents/ and .claude/agents/ definitions are removed from this branch.
+
+See [Operating model](workflows/operating-model.md) and [tool capability policy](policies/tool-capabilities.md).
